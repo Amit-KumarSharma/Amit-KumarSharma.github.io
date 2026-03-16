@@ -1,0 +1,726 @@
+:root {
+    --bg-color: #05050A; /* Deep dark void */
+    --text-main: #FFFFFF;
+    --text-muted: #A0AEC0;
+    --accent-primary: #3B82F6;
+    --accent-glow: rgba(59, 130, 246, 0.4);
+    --accent-secondary: #8B5CF6;
+    --glass-bg: rgba(10, 15, 30, 0.35);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --nav-bg: rgba(5, 5, 10, 0.8);
+    --font-main: 'Outfit', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: var(--font-main);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-color);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--glass-border);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-primary);
+}
+
+/* Background Overlay */
+.glass-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, rgba(30,40,70,0.15) 0%, rgba(5,5,10,1) 100%);
+    pointer-events: none;
+    z-index: -1;
+    will-change: transform;
+    transform: translateZ(0);
+}
+
+/* Content Wrapper. Crucial: disable pointer events so we can touch the 3D array behind */
+.content-wrapper {
+    position: relative;
+    z-index: 10;
+    pointer-events: none; 
+}
+
+/* Scroll Performance Optimization - Instantly disables heavy Spline WebGL hover re-renders when actively scrolling */
+body.is-scrolling iframe {
+    pointer-events: none !important;
+}
+
+/* Ensure flex/grid layout containers also do not block mouse events */
+.section, .container, .skills-grid, .projects-grid, .split-layout, .timeline-column, .timeline, .contact-grid {
+    pointer-events: none;
+}
+
+/* Re-enable pointer events for specific interactable elements */
+.action-links, .glass-card, .btn, .navbar, .github-link, .tag, h1, h2, h3, h4, p, span, .logo {
+    pointer-events: auto;
+}
+
+/* Typography & Utilities */
+h1, h2, h3, h4 {
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+p {
+    color: var(--text-muted);
+}
+
+.text-center { text-align: center; }
+
+.section-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin-bottom: 3rem;
+    text-align: center;
+    background: linear-gradient(135deg, #fff 0%, #a0aec0 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 30px rgba(255,255,255,0.1);
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6rem 0;
+}
+
+/* Glassmorphism Cards */
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 2rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    will-change: transform;
+    transform: translateZ(0);
+}
+
+.glass-card:hover {
+    transform: translateY(-5px) translateZ(0);
+    border-color: rgba(59, 130, 246, 0.4);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px var(--accent-glow);
+}
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    cursor: pointer;
+    border: 1px solid transparent;
+}
+
+.btn-primary {
+    background: var(--accent-primary);
+    color: white;
+    box-shadow: 0 0 20px var(--accent-glow);
+}
+
+.btn-primary:hover {
+    background: #2563EB;
+    box-shadow: 0 0 30px rgba(59, 130, 246, 0.7);
+    transform: translateY(-3px) scale(1.02);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.05);
+    color: white;
+    border-color: var(--glass-border);
+    backdrop-filter: blur(10px);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--accent-primary);
+    transform: translateY(-3px) scale(1.02);
+}
+
+/* Navbar */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 1.5rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    background: var(--nav-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--glass-border);
+    transition: padding 0.3s ease;
+    will-change: transform;
+    transform: translateZ(0);
+}
+
+.navbar.scrolled {
+    padding: 1rem 5%;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--text-main);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+/* Mobile Menu Button - Hamburger */
+.mobile-menu-btn {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 21px;
+    cursor: pointer;
+    z-index: 101;
+}
+
+.mobile-menu-btn span {
+    display: block;
+    height: 3px;
+    width: 100%;
+    background-color: var(--text-main);
+    border-radius: 3px;
+    transition: all 0.3s ease;
+}
+
+/* Mobile Menu Active State */
+.mobile-menu-btn.active span:nth-child(1) {
+    transform: translateY(9px) rotate(45deg);
+}
+.mobile-menu-btn.active span:nth-child(2) {
+    opacity: 0;
+}
+.mobile-menu-btn.active span:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg);
+}
+
+.nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--accent-primary);
+    text-shadow: 0 0 10px var(--accent-glow);
+}
+
+/* Hero Section */
+.hero-section {
+    justify-content: center;
+    align-items: flex-start;
+    position: relative; /* Ensure the absolute spline stays within */
+    overflow: hidden; /* Crop scaled iframe */
+}
+
+/* Local Spline Background Container */
+.hero-spline-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1; /* Behind text */
+    pointer-events: auto; /* Allow mouse tracking */
+}
+
+.hero-spline-container iframe {
+    position: absolute;
+    top: 50%;
+    /* Anchor to the content container (max 1200px) instead of infinite viewport % */
+    left: calc(50% + 350px);
+    width: 120vw;
+    height: 180vh;
+    transform: translate(-50%, -50%) scale(0.4); /* Centered and shrunk down significantly */
+    clip-path: inset(0px 0px 80px 0px); /* Aggressively crops off the bottom 80px to hide the Spline watermark */
+    border: none;
+    pointer-events: auto;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    will-change: transform, opacity;
+}
+
+.hero-section.in-view .hero-spline-container iframe {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* Keep text above 3D model */
+.hero-container {
+    z-index: 20; 
+    pointer-events: none; /* Let mouse fall through to Spline */
+}
+
+.greeting {
+    font-size: 1.5rem;
+    color: var(--accent-primary);
+    margin-bottom: 1rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+}
+
+.name-title {
+    font-size: clamp(3rem, 7vw, 6rem);
+    margin-bottom: 0.5rem;
+    letter-spacing: -2px;
+}
+
+.glowing-text {
+    text-shadow: 0 0 40px rgba(255,255,255,0.2);
+}
+
+.role-title {
+    font-size: clamp(1.2rem, 3vw, 2.5rem);
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+}
+
+.tagline {
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin-bottom: 2rem;
+}
+
+.location {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1rem;
+    margin-bottom: 3rem;
+    color: var(--accent-primary);
+}
+
+.hero-actions {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+/* About Section */
+.about-spline-bg {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 65vw;
+    height: 100%;
+    z-index: 1; /* Below text */
+    pointer-events: auto; /* Active large tracking area */
+    overflow: hidden; /* Important to crop the watermark off screen */
+}
+
+.about-spline-bg iframe {
+    position: absolute;
+    top: 50%;
+    /* Anchor to the content container (max 1200px) instead of infinite viewport % */
+    left: calc(50% + 350px);
+    width: 120vw;
+    height: 180vh; 
+    transform: translate(-50%, -50%) scale(0.4);
+    clip-path: inset(0px 0px 80px 0px); /* Aggressively crops off the bottom 80px to hide the Spline watermark */
+    border: none;
+    pointer-events: auto;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    will-change: transform, opacity;
+}
+
+.about-section.in-view .about-spline-bg iframe {
+    visibility: visible;
+    opacity: 1;
+}
+
+.about-card {
+    padding: 3rem;
+    pointer-events: auto;
+}
+
+.about-card p {
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+}
+.about-card p:last-child {
+    margin-bottom: 0;
+}
+.about-card strong {
+    color: var(--accent-primary);
+}
+
+/* Skills Section */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.skill-category h3 {
+    margin-bottom: 1.5rem;
+    font-size: 1.2rem;
+    color: var(--text-main);
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+}
+
+.tag {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--glass-border);
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.skill-category:hover .tag {
+    border-color: rgba(59, 130, 246, 0.3);
+    background: rgba(59, 130, 246, 0.05);
+}
+
+/* Projects Section */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.project-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+}
+
+.project-card p {
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+    min-height: 80px;
+}
+
+.project-tech {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.project-tech span {
+    font-size: 0.8rem;
+    color: var(--accent-primary);
+    background: rgba(59, 130, 246, 0.1);
+    padding: 4px 10px;
+    border-radius: 20px;
+}
+
+.github-link {
+    display: inline-block;
+    color: var(--text-main);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.github-link:hover {
+    color: var(--accent-primary);
+}
+
+/* Experience & Education Section */
+.split-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+}
+
+.timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.timeline-item {
+    position: relative;
+    padding-left: 2rem;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 2rem;
+    width: 2px;
+    height: calc(100% + 2rem);
+    background: var(--glass-border);
+}
+
+.timeline-item:last-child::before {
+    display: none;
+}
+
+.timeline-item::after {
+    content: '';
+    position: absolute;
+    left: -4px;
+    top: 2rem;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent-primary);
+    box-shadow: 0 0 10px var(--accent-glow);
+}
+
+.timeline-item h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.2rem;
+}
+
+.company {
+    color: var(--accent-primary);
+    font-weight: 400;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+}
+
+.date {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.timeline-item p {
+    font-size: 0.95rem;
+    margin-top: 1rem;
+}
+
+/* Contact Section */
+.contact-section {
+    justify-content: center;
+    min-height: 80vh;
+}
+
+.contact-subtitle {
+    margin-bottom: 4rem;
+    font-size: 1.2rem;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 5rem;
+}
+
+.contact-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    text-decoration: none;
+    padding: 2.5rem 1rem;
+}
+
+.contact-card svg {
+    color: var(--accent-primary);
+    margin-bottom: 0.5rem;
+    transition: transform 0.3s ease;
+}
+
+.contact-card:hover svg {
+    transform: scale(1.2);
+}
+
+.contact-card span {
+    color: var(--text-main);
+    font-weight: 500;
+    font-size: 1.1rem;
+}
+
+/* Footer */
+.footer {
+    padding-top: 2rem;
+    border-top: 1px solid var(--glass-border);
+}
+
+.footer-role {
+    font-size: 0.9rem;
+    margin: 0.5rem 0 1rem;
+}
+
+.footer-socials a {
+    color: var(--text-main);
+    text-decoration: none;
+    margin: 0 0.5rem;
+    transition: color 0.3s ease;
+}
+
+.footer-socials a:hover {
+    color: var(--accent-primary);
+}
+
+/* Animations */
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.animate-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Mobile Responsive */
+@media (max-width: 1100px) {
+    /* Handle Desktop-Site view on Mobiles (approx 980px viewport) & Tablets */
+    .hero-spline-container iframe,
+    .about-spline-bg iframe {
+        /* Shift it closer so it doesn't overflow right */
+        left: calc(50% + 250px);
+        transform: translate(-50%, -50%) scale(0.35); /* Scale down */
+    }
+    
+    .hero-section.in-view .hero-spline-container iframe {
+        opacity: 0.6; /* Lower opacity since it overlaps with text container */
+    }
+    
+    .about-section.in-view .about-spline-bg iframe {
+        opacity: 0.6;
+    }
+}
+
+@media (max-width: 900px) {
+    .split-layout {
+        grid-template-columns: 1fr;
+    }
+    
+    .timeline-item::before {
+        height: calc(100% + 2rem);
+    }
+    
+    .about-spline-bg {
+        width: 100%;
+        opacity: 0.4; /* Fade out behind the text so mobile remains readable, but increased so it's visible */
+    }
+    
+    .about-spline-bg iframe {
+        left: 50%;
+        transform: translate(-50%, -50%) scale(0.6);
+    }
+}
+
+@media (max-width: 768px) {
+    .mobile-menu-btn {
+        display: flex;
+    }
+
+    .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 70%;
+        max-width: 300px;
+        height: 100vh;
+        background: var(--nav-bg);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transition: right 0.4s ease;
+        border-left: 1px solid var(--glass-border);
+        box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+    }
+    
+    .nav-links.active {
+        right: 0;
+    }
+    
+    .hero-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .btn {
+        width: 100%;
+    }
+    
+    .about-card {
+        padding: 1.5rem;
+    }
+
+    .glass-card {
+        padding: 1.5rem;
+    }
+    
+    .hero-spline-container iframe {
+        left: 50%;
+        transform: translate(-50%, -50%) scale(0.6); /* Adjusted to ensure the full robot fits */
+    }
+
+    .about-spline-bg iframe {
+        left: 50%;
+        transform: translate(-50%, -50%) scale(0.6); 
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-spline-container iframe {
+        transform: translate(-50%, -50%) scale(0.5);
+    }
+    .about-spline-bg iframe {
+        transform: translate(-50%, -50%) scale(0.5);
+    }
+    .name-title {
+        font-size: 2.5rem;
+    }
+}

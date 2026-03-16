@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amit Kumar Sharma | Software Engineer</title>
+    <meta name="description" content="Portfolio of Amit Kumar Sharma, Software Engineer.">
+    
+    <!-- Open Graph / LinkedIn / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://amit-kumarsharma.github.io/portfolio.html">
+    <meta property="og:title" content="Amit Kumar Sharma | Software Engineer">
+    <meta property="og:description" content="Portfolio of Amit Kumar Sharma, Software Engineer.">
+    <meta property="og:image" content="https://amit-kumarsharma.github.io/spiral.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://amit-kumarsharma.github.io/portfolio.html">
+    <meta property="twitter:title" content="Amit Kumar Sharma | Software Engineer">
+    <meta property="twitter:description" content="Portfolio of Amit Kumar Sharma, Software Engineer.">
+    <meta property="twitter:image" content="https://amit-kumarsharma.github.io/spiral.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="portfolio.css">
+</head>
+<body>
+
+    <!-- Spline Background Iframes -->
+    <div class="spline-backgrounds">
+        <!-- We use Batman as a base/transition element that we can fade/morph into Nexbot. 
+    <!-- Subtle dark gradient overlay : REMOVED pointer-events:none from the wrapper above and moved it here ONLY. Wait, it currently has pointer-events: none. We just need to ensure .content-wrapper has pointer-events: none so mouse passes through to iframes. -->
+    <div class="glass-overlay"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">AKS.</div>
+        <ul class="nav-links">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="mobile-menu-btn">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <!-- Main Content Container. pointer-events: none so mouse passes through to Spline, EXCEPT on text/cards. -->
+    <main class="content-wrapper">
+
+        <!-- Hero Section : bg-1 -->
+        <section id="hero" class="section hero-section" data-bg="1">
+            <!-- Local Spline Background for Hero only -->
+            <div class="hero-spline-container">
+                <iframe src="https://my.spline.design/nexbotrobotcharacterconcept-h3UXZ1nupyzDpgYATPv1taYV/" frameborder="0"></iframe>
+            </div>
+
+            <div class="container hero-container animate-on-scroll">
+                <p class="greeting">Hello, I am</p>
+                <h1 class="name-title glowing-text">Amit Kumar Sharma</h1>
+                <h2 class="role-title">Software Engineer | Java & Full-Stack Developer</h2>
+                <p class="tagline">I enjoy building reliable backend systems and full-stack applications that solve real problems and scale with growing users.</p>
+                <p class="location"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> Dhanbad, Jharkhand, India</p>
+                
+                <div class="hero-actions action-links">
+                    <a href="#projects" class="btn btn-primary">View Projects</a>
+                    <a href="#" class="btn btn-secondary">Download Resume</a>
+                    <a href="#contact" class="btn btn-secondary">Contact Me</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section : bg-2 -->
+        <section id="about" class="section about-section" data-bg="2">
+            <div class="container animate-on-scroll">
+                <h2 class="section-title">Engineering Profile</h2>
+                
+                <div class="about-spline-bg">
+                    <iframe data-src="https://my.spline.design/robotfollowcursorforlandingpage-b6CImKWjV3YXlXl2FrKFBKug/" frameborder="0" loading="lazy"></iframe>
+                </div>
+
+                <div class="glass-card about-card" style="position: relative; z-index: 20; max-width: 650px; pointer-events: auto; margin: 0;">
+                    <p>I am a Computer Science Engineering student with a strong interest in backend development and software engineering.</p>
+                    <p>I have hands-on experience developing applications using Java, SQL, and modern development tools.</p>
+                    <p>Through internships and personal projects, I have built practical applications, implemented object-oriented programming concepts, and worked on logic-driven problem solving.</p>
+                    <p>I am passionate about building reliable and scalable software systems and continuously improving my engineering skills.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Skills Section : bg-3 -->
+        <section id="skills" class="section skills-section" data-bg="3">
+            <div class="container animate-on-scroll">
+                <h2 class="section-title">Technical Skills</h2>
+                <div class="skills-grid">
+                    <div class="glass-card skill-category">
+                        <h3>Programming Languages</h3>
+                        <div class="tags">
+                            <span class="tag">Java</span>
+                            <span class="tag">Python</span>
+                            <span class="tag">JavaScript</span>
+                            <span class="tag">TypeScript</span>
+                            <span class="tag">C++</span>
+                            <span class="tag">C</span>
+                            <span class="tag">Dart</span>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-card skill-category">
+                        <h3>Frontend & Mobile</h3>
+                        <div class="tags">
+                            <span class="tag">React.js</span>
+                            <span class="tag">HTML5</span>
+                            <span class="tag">CSS3</span>
+                            <span class="tag">Tailwind CSS</span>
+                            <span class="tag">Bootstrap</span>
+                            <span class="tag">Flutter</span>
+                            <span class="tag">Responsive Design</span>
+                        </div>
+                    </div>
+
+                    <div class="glass-card skill-category">
+                        <h3>Backend & APIs</h3>
+                        <div class="tags">
+                            <span class="tag">Node.js</span>
+                            <span class="tag">Express.js</span>
+                            <span class="tag">REST APIs</span>
+                            <span class="tag">JSON</span>
+                            <span class="tag">WebSockets</span>
+                            <span class="tag">JWT Auth</span>
+                        </div>
+                    </div>
+
+                    <div class="glass-card skill-category">
+                        <h3>Databases</h3>
+                        <div class="tags">
+                            <span class="tag">MySQL</span>
+                            <span class="tag">PostgreSQL</span>
+                            <span class="tag">MongoDB</span>
+                            <span class="tag">Firebase Firestore</span>
+                            <span class="tag">Redis</span>
+                            <span class="tag">SQLite</span>
+                        </div>
+                    </div>
+
+                    <div class="glass-card skill-category">
+                        <h3>Tools & Cloud</h3>
+                        <div class="tags">
+                            <span class="tag">Git & GitHub</span>
+                            <span class="tag">Docker</span>
+                            <span class="tag">Postman</span>
+                            <span class="tag">Linux</span>
+                            <span class="tag">VS Code</span>
+                            <span class="tag">IntelliJ IDEA</span>
+                            <span class="tag">GCP</span>
+                            <span class="tag">AWS (Basic)</span>
+                        </div>
+                    </div>
+
+                    <div class="glass-card skill-category">
+                        <h3>Security & DevOps</h3>
+                        <div class="tags">
+                            <span class="tag">OWASP Practices</span>
+                            <span class="tag">Web Security Testing</span>
+                            <span class="tag">CI/CD Basics</span>
+                            <span class="tag">GitHub Actions</span>
+                            <span class="tag">Nginx & Apache</span>
+                            <span class="tag">Linux Server Mgmt</span>
+                        </div>
+                    </div>
+
+                    <div class="glass-card skill-category">
+                        <h3>Concepts & Architectures</h3>
+                        <div class="tags">
+                            <span class="tag">OOP</span>
+                            <span class="tag">Data Structures & Aglorithms</span>
+                            <span class="tag">RESTful Architecture</span>
+                            <span class="tag">MVC Architecture</span>
+                            <span class="tag">Agile Development</span>
+                            <span class="tag">Design Patterns</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section : bg-4 -->
+        <section id="projects" class="section projects-section" data-bg="4">
+            <div class="container animate-on-scroll">
+                <h2 class="section-title">Featured Projects</h2>
+                <div class="projects-grid">
+                    
+                    <div class="glass-card project-card">
+                        <h3>🎵 Sonic</h3>
+                        <p><strong>A Mood-Based Social Music Streaming Platform</strong><br><br>
+                        Sonic focuses on emotion-driven discovery and social interaction. It allows users to explore playlists based on their mood, share music with friends, and react to songs in real time, creating a deeper connection between users and music.</p>
+                        <ul style="font-size: 0.9rem; color: var(--text-muted); margin-left: 1rem; margin-bottom: 1rem;">
+                            <li>Live reactions & collaborative playlists</li>
+                            <li>Smart music recommendations</li>
+                            <li>Social music feed</li>
+                        </ul>
+                        <div class="project-tech" style="flex-wrap: wrap;">
+                            <span>Flutter</span><span>Firebase</span><span>Firestore</span><span>WebSockets</span>
+                        </div>
+                        <a href="https://github.com/Amit-KumarSharma" target="_blank" class="github-link">View Repository ↗</a>
+                    </div>
+
+                    <div class="glass-card project-card">
+                        <h3>🌍 TimeSnap X</h3>
+                        <p><strong>Real-Time Location-Based Social Media</strong><br><br>
+                        A platform allowing users to share and discover real-time moments worldwide via an interactive map. Features include a time-travel view to see past moments, AI-powered live maps, AR story overlays, and gamified SnapQuests.</p>
+                        <ul style="font-size: 0.9rem; color: var(--text-muted); margin-left: 1rem; margin-bottom: 1rem;">
+                            <li>Global interactive map feed</li>
+                            <li>Time-travel and AR exploration</li>
+                            <li>Real-time posts & updates</li>
+                        </ul>
+                        <div class="project-tech" style="flex-wrap: wrap;">
+                            <span>Flutter</span><span>Node.js</span><span>Google Maps API</span><span>MongoDB</span>
+                        </div>
+                        <a href="https://github.com/Amit-KumarSharma" target="_blank" class="github-link">View Repository ↗</a>
+                    </div>
+
+                    <div class="glass-card project-card">
+                        <h3>Student Grade Calculator</h3>
+                        <p>A Java-based application designed to calculate student grades based on multiple inputs with accurate results and input validation.</p>
+                        <div class="project-tech"><span>Java</span></div>
+                        <a href="https://github.com/Amit-KumarSharma" target="_blank" class="github-link">View Repository ↗</a>
+                    </div>
+                    <div class="glass-card project-card">
+                        <h3>ATM Machine Interface</h3>
+                        <p>A Java console application simulating ATM operations including withdrawals, deposits, and balance inquiry using OOP concepts.</p>
+                        <div class="project-tech"><span>Java</span><span>OOP</span></div>
+                        <a href="https://github.com/Amit-KumarSharma" target="_blank" class="github-link">View Repository ↗</a>
+                    </div>
+                    <div class="glass-card project-card">
+                        <h3>Temperature Converter</h3>
+                        <p>A Java application that converts temperature values between Celsius, Fahrenheit, and Kelvin with reliable input validation.</p>
+                        <div class="project-tech"><span>Java</span></div>
+                        <a href="https://github.com/Amit-KumarSharma" target="_blank" class="github-link">View Repository ↗</a>
+                    </div>
+                    <div class="glass-card project-card">
+                        <h3>🏨 Hotel Room Booking Website</h3>
+                        <p><strong>A Full-Stack Online Hotel Reservation Platform</strong><br><br>
+                        A comprehensive web application enabling users to browse rooms, check availability, and book online. It includes an integrated admin dashboard for complete management of rooms, bookings, and user authentication.</p>
+                        <ul style="font-size: 0.9rem; color: var(--text-muted); margin-left: 1rem; margin-bottom: 1rem;">
+                            <li>Real-time room availability & booking workflow</li>
+                            <li>Secure user registration & session login</li>
+                            <li>Admin control panel & booking history</li>
+                        </ul>
+                        <div class="project-tech" style="flex-wrap: wrap;">
+                            <span>Java/Node.js</span><span>MySQL</span><span>HTML5/CSS3</span>
+                        </div>
+                        <a href="https://github.com/Amit-KumarSharma" target="_blank" class="github-link">View Repository ↗</a>
+                    </div>
+
+                    <div class="glass-card project-card">
+                        <h3>📈 Stock Market Website</h3>
+                        <p><strong>A Real-Time Stock Market Tracking Platform</strong><br><br>
+                        A web application dedicated to financial analysis, providing a clean dashboard interface to track stock prices, visualize market trends using interactive charts, and search company data in real time.</p>
+                        <ul style="font-size: 0.9rem; color: var(--text-muted); margin-left: 1rem; margin-bottom: 1rem;">
+                            <li>Real-time financial API integration</li>
+                            <li>Interactive visualization & trend charting</li>
+                            <li>Stock search & company info</li>
+                        </ul>
+                        <div class="project-tech" style="flex-wrap: wrap;">
+                            <span>Python/Node.js</span><span>Stock APIs</span><span>MySQL/MongoDB</span>
+                        </div>
+                        <a href="https://github.com/Amit-KumarSharma" target="_blank" class="github-link">View Repository ↗</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience & Education Section : bg-5 -->
+        <section id="experience" class="section timeline-section" data-bg="5">
+            <div class="container animate-on-scroll">
+                <div class="split-layout">
+                    <!-- Internships -->
+                    <div class="timeline-column">
+                        <h2 class="section-title">Internship Experience</h2>
+                        <div class="timeline">
+                            <div class="timeline-item glass-card">
+                                <h3>Software Development Intern</h3>
+                                <h4 class="company">Codsoft</h4>
+                                <p>Worked on Java-based console applications applying core programming concepts including OOP, control structures, and exception handling. Improved code reliability through debugging, modular design, and testing.</p>
+                            </div>
+                            <div class="timeline-item glass-card">
+                                <h3>Software Development Intern</h3>
+                                <h4 class="company">Cognifyz Technologies</h4>
+                                <p>Gained practical experience implementing Java fundamentals and logic-based programming solutions. Worked on algorithmic problem solving and participated in collaborative development.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Education -->
+                    <div class="timeline-column">
+                        <h2 class="section-title">Education</h2>
+                        <div class="timeline">
+                            <div class="timeline-item glass-card">
+                                <h3>B.Tech – Computer Science Engineering</h3>
+                                <h4 class="company">NSHM Knowledge Campus, Durgapur</h4>
+                                <span class="date">2023 – 2026</span>
+                            </div>
+                            <div class="timeline-item glass-card">
+                                <h3>Diploma – Metallurgical Engineering</h3>
+                                <h4 class="company">Pakur Polytechnic</h4>
+                                <span class="date">Score: 86.68%</span>
+                            </div>
+                            <div class="timeline-item glass-card">
+                                <h3>Matriculation</h3>
+                                <h4 class="company">Dhanbad Pranjivan Academy</h4>
+                                <span class="date">Score: 82.20%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact & Footer Section : bg-6 -->
+        <section id="contact" class="section contact-section" data-bg="6">
+            <div class="container animate-on-scroll text-center">
+                <h2 class="section-title">Let's Connect</h2>
+                <p class="contact-subtitle">Open to internship and software development opportunities.</p>
+                
+                <div class="contact-grid">
+                    <a href="mailto:royalrathore6203@gmail.com" class="glass-card contact-card action-links">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                        <span>royalrathore6203@gmail.com</span>
+                    </a>
+                    <a href="tel:+916203837945" class="glass-card contact-card action-links">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                        <span>+91 6203837945</span>
+                    </a>
+                    <a href="https://www.linkedin.com/in/amit-kumar-sharma-657502229" target="_blank" class="glass-card contact-card action-links">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                        <span>LinkedIn Profile</span>
+                    </a>
+                    <a href="https://github.com/Amit-KumarSharma" target="_blank" class="glass-card contact-card action-links">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                        <span>GitHub Profile</span>
+                    </a>
+                </div>
+            </div>
+            
+            <footer class="footer text-center action-links">
+                <p>&copy; Amit Kumar Sharma</p>
+                <p class="footer-role">Software Engineer | Java & Full-Stack Developer</p>
+                <div class="footer-socials">
+                    <a href="https://github.com/Amit-KumarSharma" target="_blank">GitHub</a> | 
+                    <a href="https://www.linkedin.com/in/amit-kumar-sharma-657502229" target="_blank">LinkedIn</a>
+                </div>
+            </footer>
+        </section>
+
+    </main>
+
+    <script src="portfolio.js"></script>
+</body>
+</html>

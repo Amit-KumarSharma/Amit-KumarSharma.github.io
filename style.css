@@ -1,0 +1,204 @@
+:root {
+    --bg-color: #0B0F1A;
+    --text-color: #ffffff;
+    --accent-color: #3B82F6;
+    /* Electric Blue */
+    --accent-glow: rgba(59, 130, 246, 0.5);
+    --glass-bg: rgba(11, 15, 26, 0.6);
+    --glass-border: rgba(59, 130, 246, 0.3);
+    --font-main: 'Outfit', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-main);
+    overflow: hidden;
+    /* Prevent scrolling during animation */
+    height: 100vh;
+    width: 100vw;
+}
+
+/* Loader */
+#loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--bg-color);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.5s ease-out;
+}
+
+.loader-content {
+    text-align: center;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 3px solid rgba(59, 130, 246, 0.1);
+    border-top: 3px solid var(--accent-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 1rem;
+    box-shadow: 0 0 15px var(--accent-glow);
+}
+
+#loading-text {
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    color: var(--accent-color);
+    text-transform: uppercase;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Video & Overlay */
+#hero-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    object-fit: cover;
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, transparent 30%, var(--bg-color) 90%);
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0.6;
+}
+
+/* Hero Content */
+.hero-content {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    opacity: 0;
+    /* Hidden initially for fade-in */
+    animation: contentFadeIn 1s ease-out 0.5s forwards;
+    /* Triggered after load */
+}
+
+/* Title */
+.hero-header {
+    text-align: center;
+    width: 100%;
+    z-index: 10;
+    margin-bottom: 3rem; /* Spacing between title and button */
+}
+
+.hero-title {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    text-shadow: 0 0 20px rgba(59, 130, 246, 0.2);
+}
+
+.highlight {
+    color: var(--accent-color);
+    text-shadow: 0 0 25px var(--accent-glow);
+}
+
+/* CTA Button */
+.hero-cta {
+    z-index: 10;
+    width: max-content;
+}
+
+#cta-button {
+    background: rgba(11, 15, 26, 0.4);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    color: var(--text-color);
+    padding: 1.2rem 3rem;
+    font-size: 1.1rem;
+    font-family: var(--font-main);
+    font-weight: 500;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+#cta-button .arrow {
+    transition: transform 0.3s ease;
+}
+
+#cta-button:hover {
+    transform: translateY(-4px) scale(1.05);
+    background: rgba(59, 130, 246, 0.15);
+    border-color: var(--accent-color);
+    box-shadow: 0 0 20px var(--accent-glow), 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+#cta-button:hover .arrow {
+    transform: translateX(4px);
+}
+
+#cta-button:active {
+    transform: translateY(-2px) scale(0.98);
+}
+
+/* Animations */
+@keyframes contentFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero-content {
+        padding: 2rem 1rem;
+    }
+
+    #cta-button {
+        padding: 1rem 2rem;
+        font-size: 1rem;
+    }
+}

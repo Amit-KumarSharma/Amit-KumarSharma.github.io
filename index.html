@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sharma Ji's Portfolio</title>
+    <meta name="description" content="Ultra-premium dark tech developer portfolio.">
+    
+    <!-- Open Graph / LinkedIn / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://amit-kumarsharma.github.io/">
+    <meta property="og:title" content="Sharma Ji's Portfolio">
+    <meta property="og:description" content="Ultra-premium dark tech developer portfolio.">
+    <meta property="og:image" content="https://amit-kumarsharma.github.io/spiral.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://amit-kumarsharma.github.io/">
+    <meta property="twitter:title" content="Sharma Ji's Portfolio">
+    <meta property="twitter:description" content="Ultra-premium dark tech developer portfolio.">
+    <meta property="twitter:image" content="https://amit-kumarsharma.github.io/spiral.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Loading Screen -->
+    <div id="loader">
+        <div class="loader-content">
+            <div class="spinner"></div>
+            <p id="loading-text">Initializing Systems... 0%</p>
+        </div>
+    </div>
+
+    <!-- Background Video -->
+    <video id="hero-video" autoplay loop muted playsinline>
+        <source src="background-video.mp4" type="video/mp4">
+    </video>
+
+    <!-- Dark Gradient Overlay -->
+    <div class="overlay"></div>
+
+    <!-- Main Content -->
+    <main class="hero-content">
+        <header class="hero-header">
+            <h1 class="hero-title">
+                Welcome To <br>
+                <span class="highlight">"SHARMA JI's"</span> Portfolio
+            </h1>
+        </header>
+
+        <div class="hero-cta">
+            <button id="cta-button" onclick="window.location.href='portfolio.html'">
+                Access Full Portfolio
+                <span class="arrow">→</span>
+            </button>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
